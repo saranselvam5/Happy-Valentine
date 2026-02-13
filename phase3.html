@@ -1,0 +1,142 @@
+phase 3
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>We as a Playlist</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #2b001f, #000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+/* Popup */
+.playlist-popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.playlist-box {
+    background: #fff5e6;
+    padding: 50px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 850px;
+    text-align: center;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+}
+
+/* Image */
+.playlist-image {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+/* Title */
+.playlist-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+}
+
+/* Grid */
+.songs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.song {
+    background: #ffe6f0;
+    padding: 18px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+
+.song:hover {
+    background: #ffccd9;
+}
+
+/* Active song */
+.song.active {
+    background: #ff4da6;
+    color: white;
+    box-shadow: 0 0 15px #ff4da6;
+}
+
+/* Player */
+.player-container {
+    margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="playlist-popup">
+    <div class="playlist-box">
+
+        <img src="your-image.jpg" class="playlist-image">
+
+        <h2 class="playlist-title">We as a Playlist 🎵</h2>
+
+        <div class="songs-grid">
+            <div class="song" onclick="playSong('song1.mp3', this)">Heart's Memory</div>
+            <div class="song" onclick="playSong('song2.mp3', this)">My Inner Feels</div>
+            <div class="song" onclick="playSong('song3.mp3', this)">To My Mookuthi</div>
+            <div class="song" onclick="playSong('song4.mp3', this)">Wish To Be</div>
+            <div class="song" onclick="playSong('song5.mp3', this)">It's My Promise</div>
+            <div class="song" onclick="playSong('song6.mp3', this)">Deepest Us</div>
+        </div>
+
+        <!-- Visible Audio Player -->
+        <div class="player-container">
+            <audio id="audioPlayer" controls style="width:100%;"></audio>
+        </div>
+
+    </div>
+</div>
+
+<script>
+const player = document.getElementById("audioPlayer");
+const songs = document.querySelectorAll(".song");
+
+function playSong(file, element) {
+
+    // Remove active class from all
+    songs.forEach(song => song.classList.remove("active"));
+
+    // Add active class to clicked one
+    element.classList.add("active");
+
+    // Change audio source
+    player.src = file;
+
+    // Play selected
+    player.play();
+}
+</script>
+
+</body>
+</html>

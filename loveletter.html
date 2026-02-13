@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Love Letter</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    background: linear-gradient(to bottom, #2b001f, #000);
+    overflow-x: hidden;
+    font-family: 'Cormorant Garamond', serif;
+    color: #4b2e2e;
+}
+
+/* Scroll Container */
+.scroll-container {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+}
+
+/* Parchment */
+.scroll {
+    width: 70%;
+    max-width: 700px;
+    background: #f8f1e5;
+    padding: 60px;
+    border-radius: 10px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    transform: translateY(-120%);
+    animation: dropDown 2s ease forwards;
+    overflow-y: auto;
+    max-height: 80vh;
+    scroll-behavior: smooth;
+}
+
+/* Scroll Animation */
+@keyframes dropDown {
+    to {
+        transform: translateY(0);
+    }
+}
+
+.scroll h1 {
+    text-align: center;
+    font-size: 2.8rem;
+    margin-bottom: 30px;
+}
+
+.scroll p {
+    font-size: 1.3rem;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+/* Petals */
+.petal {
+    position: fixed;
+    top: -20px;
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle at 30% 30%, #ff99cc, #cc0066);
+    border-radius: 50% 50% 50% 0;
+    opacity: 0.8;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scroll-container">
+    <div class="scroll">
+        <h1>My Dearest 💗</h1>
+        <p>
+            Heyyy Miss Vimanthani, Thank you for being my Valentine.
+            Getting a good boy like me is your luck. So, make use of it.
+            Anga epdinu therila aana inga mind full ah Madam thaa.
+            Intha motha LOVE uh ungaluku mattu na kuduka aasapadura...
+        </p>
+        <p>
+            Enkitta kaasu illa ethuvu vaangi thara mudila,
+            athukunu pasanga tha vaangitharanum nu illanga.
+            Irunthaalu enakku ethaachi kudukanum nu thonuchi, athaa ipdi panniruka.
+            I want to see you with me till the end,
+            Loving you always my INIYAVALEYYY...
+        </p>
+        <p>
+            This is not just a letter...
+            This is a piece of my heart,
+            written only for you.
+        </p>
+<br><br>
+<div style="text-align:center;">
+    <button id="nextPhaseBtn" style="
+        padding:12px 30px;
+        font-size:16px;
+        border-radius:25px;
+        border:none;
+        background:#cc0066;
+        color:white;
+        cursor:pointer;
+        transition:0.3s;
+    ">
+        Open My Surprise ❤️
+    </button>
+
+    </div>
+</div>
+
+<script>
+// Create falling petals
+function createPetal() {
+    const petal = document.createElement("div");
+    petal.classList.add("petal");
+
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration = 5 + Math.random() * 5 + "s";
+    petal.style.opacity = Math.random();
+
+    document.body.appendChild(petal);
+
+    setTimeout(() => {
+        petal.remove();
+    }, 10000);
+}
+
+setInterval(createPetal, 400);
+
+// Go to Phase 3
+document.getElementById("nextPhaseBtn").addEventListener("click", function() {
+    document.body.style.opacity = "0";
+    document.body.style.transition = "opacity 1s ease";
+
+    setTimeout(function() {
+        window.location.href = "phase3.html";
+    }, 1000);
+});
+</script>
+
+</body>
+</html>

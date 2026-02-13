@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Star ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    background: radial-gradient(circle at bottom, #0b1d3a, #000814);
+    height: 100vh;
+    font-family: 'Montserrat', sans-serif;
+    color: white;
+    transition: opacity 1.5s ease;
+}
+
+/* Stars */
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 2s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+/* Main glowing star */
+#mainStar {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 20px 8px white;
+    transform: translate(-50%, -50%);
+}
+
+/* Intro text */
+#introText {
+    position: absolute;
+    top: 55%;
+    width: 100%;
+    text-align: center;
+    font-size: 26px;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+/* Hidden content */
+.hidden {
+    display: none;
+}
+
+/* Main Valentine Content */
+#mainContent {
+    position: absolute;
+    top: 38%;
+    width: 100%;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+#loveHeading {
+    font-family: 'Parisienne', cursive;
+    font-size: 85px;
+    text-shadow: 0 0 20px rgba(255,255,255,0.9);
+    margin-bottom: 10px;
+}
+
+#loveSub {
+    font-size: 22px;
+    letter-spacing: 2px;
+    font-weight: 300;
+    margin-bottom: 30px;
+}
+
+/* Buttons */
+.btn {
+    padding: 12px 35px;
+    margin: 10px;
+    border-radius: 30px;
+    border: 1px solid white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    background: transparent;
+    color: white;
+}
+
+/* YES Button */
+#yesBtn {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(5px);
+}
+
+#yesBtn:hover {
+    background: white;
+    color: #000814;
+    box-shadow: 0 0 20px white;
+}
+
+/* NO Button */
+#noBtn {
+    transition: all 0.3s ease;
+}
+
+#noBtn:hover {
+    background: rgba(255,255,255,0.2);
+}
+</style>
+</head>
+
+<body>
+
+<div id="starContainer"></div>
+<div id="mainStar"></div>
+
+<div id="introText">
+    Some stars shine brighter than others... <br><br>
+    And mine is you. ✨
+</div>
+
+<div id="mainContent" class="hidden">
+    <h1 id="loveHeading">Ennanga 🫴💗</h1>
+    <h2 id="loveSub">Will You Be My Valentine?</h2>
+
+    <button class="btn" id="yesBtn">YES ❤️</button>
+    <button class="btn" id="noBtn">NO</button>
+</div>
+
+<script>
+
+const starContainer = document.getElementById("starContainer");
+
+// Create twinkling stars
+for (let i = 0; i < 150; i++) {
+    let star = document.createElement("div");
+    star.className = "star";
+    star.style.top = Math.random() * window.innerHeight + "px";
+    star.style.left = Math.random() * window.innerWidth + "px";
+    star.style.animationDuration = (1 + Math.random() * 2) + "s";
+    starContainer.appendChild(star);
+}
+
+// Fade in intro text
+setTimeout(function() {
+    document.getElementById("introText").style.opacity = 1;
+}, 2000);
+
+// Smooth transition
+document.body.onclick = function() {
+
+    document.body.style.opacity = "0";
+
+    setTimeout(function() {
+
+        starContainer.style.display = "none";
+        document.getElementById("mainStar").style.display = "none";
+        document.getElementById("introText").style.display = "none";
+
+        document.getElementById("mainContent")
+        .classList.remove("hidden");
+
+        document.body.style.opacity = "1";
+        document.getElementById("mainContent").style.opacity = "1";
+
+        activateNoButton(); // activate moving NO after reveal
+
+    }, 1500);
+
+    document.body.onclick = null;
+};
+
+// Function to activate moving NO button
+function activateNoButton() {
+
+    const noBtn = document.getElementById("noBtn");
+
+    noBtn.addEventListener("mouseover", function() {
+
+        const maxX = window.innerWidth - noBtn.offsetWidth;
+        const maxY = window.innerHeight - noBtn.offsetHeight;
+
+        const randomX = Math.random() * maxX;
+        const randomY = Math.random() * maxY;
+
+        noBtn.style.position = "absolute";
+        noBtn.style.left = randomX + "px";
+        noBtn.style.top = randomY + "px";
+    });
+}
+
+// YES button click → Go to Phase 2
+document.getElementById("yesBtn").addEventListener("click", function() {
+    document.body.style.opacity = "0";
+    setTimeout(function() {
+        window.location.href = "loveletter.html";
+    }, 1000);
+});
+
+</script>
+
+</body>
+</html>
